@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
+<script>document.documentElement.className='js'</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sortant — Vision AI for poultry sorting</title>
@@ -104,8 +105,30 @@
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
   .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 
+  /* Light product section (machine render) */
+  .section-light{background:#e9ebf1;color:#0b0c10;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .section-light .eyebrow{color:#5a4ff0}
+  .section-light .section-lead{color:#4a4f63}
+  .machine{margin-top:40px;border-radius:24px;overflow:hidden;
+    background:radial-gradient(120% 120% at 50% 30%,#fff,#dfe2ea);
+    border:1px solid rgba(0,0,0,.08);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+  .machine video{display:block;width:100%;height:auto}
+  .feat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px}
+  .feat{display:flex;gap:13px;align-items:flex-start}
+  .feat .ic{flex:0 0 auto;background:rgba(90,79,240,.1);border-color:rgba(90,79,240,.25)}
+  .feat .ic svg{stroke:#5a4ff0}
+  .feat h3{margin:2px 0 4px;font-size:16px}
+  .feat p{margin:0;color:#4a4f63;font-size:14px}
+
+  /* Scroll reveal motion */
+  .reveal{transition:opacity .7s ease,transform .7s ease}
+  .js .reveal{opacity:0;transform:translateY(20px)}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
   @media(max-width:820px){
     .nav-links{display:none}
+    .feat-row{grid-template-columns:1fr}
     .cols-3,.cols-4,.stats{grid-template-columns:1fr 1fr}
     .hero-inner{padding:90px 0 100px}
   }
@@ -151,8 +174,25 @@
     </div>
   </div>
 
+  <!-- MEET THE MACHINE -->
+  <section class="section-light reveal">
+    <div class="wrap">
+      <p class="eyebrow">The machine</p>
+      <h2>Engineered for the hatchery, built in food-grade stainless.</h2>
+      <p class="section-lead">A compact, wash-down-ready sorting cell — vision, on-device compute, and pneumatic sorting integrated into one stainless-steel frame that drops onto your line.</p>
+      <div class="machine">
+        <video src="assets/machine.mp4" poster="assets/machine_poster.jpg" autoplay muted loop playsinline></video>
+      </div>
+      <div class="feat-row">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6Z"/></svg></div><div><h3>Food-grade stainless</h3><p>Sanitary, corrosion-resistant, wash-down construction.</p></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div><h3>Integrated vision + AI</h3><p>Camera, lighting, and on-device compute in one enclosure.</p></div></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8V6M17 8V6M7 16v2M17 16v2"/></svg></div><div><h3>Drop-in footprint</h3><p>Compact cell that fits existing hatchery flow.</p></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- WHAT WE DO -->
-  <section id="what">
+  <section id="what" class="reveal">
     <div class="wrap">
       <p class="eyebrow">What we do</p>
       <h2>Automated poultry inspection, built for the hatchery floor.</h2>
@@ -178,7 +218,7 @@
   </section>
 
   <!-- HOW IT WORKS -->
-  <section id="how" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <section id="how" class="reveal" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
       <p class="eyebrow">How it works</p>
       <h2>From camera to sort in milliseconds.</h2>
@@ -212,7 +252,7 @@
   </section>
 
   <!-- STATS -->
-  <section>
+  <section class="reveal">
     <div class="wrap">
       <div class="stats">
         <div class="stat"><div class="big">24/7</div><div class="lbl">Continuous line operation</div></div>
@@ -223,7 +263,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact" class="reveal">
     <div class="wrap">
       <div class="contact">
         <p class="eyebrow" style="text-align:center">Get in touch</p>
@@ -242,6 +282,17 @@
     <div>&copy; 2026 Sortant &middot; Vision AI for poultry sorting</div>
   </div>
 </footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
 
 </body>
 </html>
